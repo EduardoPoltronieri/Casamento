@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerimônia Real — Casamento do Minozzo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Formas e luzes decorativas de fundo -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="orb orb-gold"></span>
+    <span class="orb orb-rose"></span>
+    <span class="orb orb-plum"></span>
+    <span class="geo-ring ring-top-left"></span>
+    <span class="geo-ring ring-bottom-right"></span>
+  </div>
+
+  <div class="page-wrapper">
+    <header class="hero">
+      <div class="badge-live">
+        <span class="dot-live"></span>
+        <span>TRANSMISSÃO AO VIVO • HOJE ÀS 23:00</span>
+      </div>
+
+      <p class="eyebrow">✦ UNIÃO OFICIAL DO PALCO VIRTUAL ✦</p>
+      <h1 class="titulo-principal">
+        O Casamento de <span class="destaque-ouro">Minozzo & Ana</span>
+      </h1>
+      <p class="descricao-hero">
+        Um altar ao vivo feito para os noivos, padrinhos e convidados celebrarem cada instante.
+      </p>
+
+      <div class="divisor-ornamental" aria-hidden="true">
+        <span class="linha"></span>
+        <span class="losango">◆</span>
+        <span class="aliancas">💍</span>
+        <span class="losango">◆</span>
+        <span class="linha"></span>
+      </div>
+    </header>
+
+    <main class="palco-principal">
+      <!-- ALTAR CENTRAL -->
+      <section class="altar-grid" aria-label="Altar dos noivos">
+        <article class="card-noivo card-noivo--esq">
+          <div class="moldura-topo">
+            <span class="papel-tag">🤵 NOIVO PRINCIPAL</span>
+            <span class="status-pill" id="status-noivo">Aguardando entrada</span>
+          </div>
+
+          <div class="stage-frame" id="box-noivo"></div>
+
+          <div class="card-footer">
+            <div class="nome-bloco">
+              <h2>Minoso</h2>
+              <small>Noivo da noite</small>
+            </div>
+            <button class="btn-ouro btn-entrar-papel" data-papel="noivo">
+              🎥 Sou o Minoso
+            </button>
+          </div>
+        </article>
+
+        <div class="centro-uniao" aria-hidden="true">
+          <div class="anel-central">
+            <span>♥</span>
+          </div>
+        </div>
+
+        <article class="card-noivo card-noivo--dir">
+          <div class="moldura-topo">
+            <span class="papel-tag">👰 NOIVA</span>
+            <span class="status-pill" id="status-noiva">Aguardando entrada</span>
+          </div>
+
+          <div class="stage-frame" id="box-noiva"></div>
+
+          <div class="card-footer">
+            <div class="nome-bloco">
+              <h2>A Noiva</h2>
+              <small>Dona do altar</small>
+            </div>
+            <button class="btn-rose btn-entrar-papel" data-papel="noiva">
+              🎥 Sou a Noiva
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ÁREA DOS CONVIDADOS -->
+      <section class="convidados-painel" aria-label="Padrinhos e convidados">
+        <div class="painel-topo">
+          <div class="painel-titulo-grupo">
+            <span class="forma-acento"></span>
+            <div>
+              <h2>Padrinhos & Convidados na Plateia</h2>
+              <p>Entre com sua câmera para aparecer ao vivo junto com a galera</p>
+            </div>
+          </div>
+
+          <button id="btn-sou-convidado" class="btn-vidro-destaque">
+            📹 Sou Convidado (Ligar Câmera)
+          </button>
+        </div>
+
+        <div class="convidados-frame" id="box-convidados"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
