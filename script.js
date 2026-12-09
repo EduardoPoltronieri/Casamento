@@ -1,10 +1,20 @@
-// CONFIGURAÇÃO DA SALA (Troque os IDs se quiser criar uma nova sessão limpa)
+// CONFIGURAÇÃO DA SALA E FOTOS DE ESPERA
 const SALA_ID = "casamentoMinoso2026";
 const ID_NOIVO = "minosoNoivo2026";
 const ID_NOIVA = "noivaMinoso2026";
 
+// Coloque aqui o caminho ou link das fotos que você fez do Noivo e da Noiva
+const FOTO_NOIVO = "foto-minoso.jpg";
+const FOTO_NOIVA = "foto-noiva.jpg";
+
 const boxNoivo = document.getElementById("box-noivo");
 const boxNoiva = document.getElementById("box-noiva");
+const videoNoivo = document.getElementById("video-noivo");
+const videoNoiva = document.getElementById("video-noiva");
+const posterNoivo = document.getElementById("poster-noivo");
+const posterNoiva = document.getElementById("poster-noiva");
+const imgNoivo = document.getElementById("img-noivo");
+const imgNoiva = document.getElementById("img-noiva");
 const boxConvidados = document.getElementById("box-convidados");
 
 const statusNoivo = document.getElementById("status-noivo");
@@ -18,12 +28,34 @@ function criarIframe(url) {
   return iframe;
 }
 
+// Configura a imagem de espera e esconde caso o arquivo não exista ou falhe
+function configurarPoster(imgEl, posterEl, src) {
+  if (!src) {
+    posterEl.style.display = "none";
+    return;
+  }
+
+  imgEl.src = src;
+  imgEl.addEventListener("error", () => {
+    posterEl.style.display = "none";
+  });
+}
+
+// Esconde a foto de espera assim que o quadro entra no modo ao vivo
+function esconderPoster(boxEl, posterEl) {
+  boxEl.classList.add("ao-vivo");
+  posterEl.style.display = "none";
+}
+
 function iniciarPalco() {
-  boxNoivo.replaceChildren(
+  configurarPoster(imgNoivo, posterNoivo, FOTO_NOIVO);
+  configurarPoster(imgNoiva, posterNoiva, FOTO_NOIVA);
+
+  videoNoivo.replaceChildren(
     criarIframe(`https://vdo.ninja/?view=${ID_NOIVO}&cleanoutput&autostart`)
   );
 
-  boxNoiva.replaceChildren(
+  videoNoiva.replaceChildren(
     criarIframe(`https://vdo.ninja/?view=${ID_NOIVA}&cleanoutput&autostart`)
   );
 
@@ -32,12 +64,34 @@ function iniciarPalco() {
   );
 }
 
+// Escuta quando o VDO.Ninja informa que o stream ativo começou dentro do iframe
+window.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || typeof data !== "object") return;
+
+  const streamId = data.streamID || data.id || data.UUID;
+  const action = data.action || data.event;
+
+  if (streamId === ID_NOIVO && (action === "push-started" || action === "view-started" || action === "active")) {
+    esconderPoster(boxNoivo, posterNoivo);
+    statusNoivo.textContent = "Transmitindo ao vivo";
+    statusNoivo.classList.add("ativo");
+  }
+
+  if (streamId === ID_NOIVA && (action === "push-started" || action === "view-started" || action === "active")) {
+    esconderPoster(boxNoiva, posterNoiva);
+    statusNoiva.textContent = "Transmitindo ao vivo";
+    statusNoiva.classList.add("ativo");
+  }
+});
+
 document.querySelectorAll(".btn-entrar-papel").forEach((botao) => {
   botao.addEventListener("click", () => {
     const papel = botao.getAttribute("data-papel");
 
     if (papel === "noivo") {
-      boxNoivo.replaceChildren(
+      esconderPoster(boxNoivo, posterNoivo);
+      videoNoivo.replaceChildren(
         criarIframe(`https://vdo.ninja/?push=${ID_NOIVO}&autostart&cleanoutput`)
       );
       botao.textContent = "✓ Noivo ao vivo";
@@ -47,7 +101,8 @@ document.querySelectorAll(".btn-entrar-papel").forEach((botao) => {
     }
 
     if (papel === "noiva") {
-      boxNoiva.replaceChildren(
+      esconderPoster(boxNoiva, posterNoiva);
+      videoNoiva.replaceChildren(
         criarIframe(`https://vdo.ninja/?push=${ID_NOIVA}&autostart&cleanoutput`)
       );
       botao.textContent = "✓ Noiva ao vivo";
