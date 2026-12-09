@@ -4,8 +4,8 @@ const ID_NOIVO = "minosoNoivo2026";
 const ID_NOIVA = "noivaMinoso2026";
 
 // Coloque aqui o caminho ou link das fotos que você fez do Noivo e da Noiva
-const FOTO_NOIVO = "foto-minoso.jpg";
-const FOTO_NOIVA = "foto-noiva.jpg";
+const FOTO_NOIVO = "assets/minozzo.jpeg";
+const FOTO_NOIVA = "foto-noiva.jpeg";
 
 const boxNoivo = document.getElementById("box-noivo");
 const boxNoiva = document.getElementById("box-noiva");
